@@ -1,0 +1,98 @@
+# Конфигурация MCP сервера для каталога Cloud.ru
+id: "logistics-aggregator"
+name: "Universal Logistics MCP"
+description: |
+  Единый калькулятор логистики. Сравнивает цены и сроки доставки СДЭК, Почты России и Деловых Линий.
+  Киллер-фича: инструмент compare_logistics параллельно опрашивает всех провайдеров и выдает сводную таблицу.
+  Позволяет создавать заказы во всех трёх провайдерах (СДЭК, Почта России, Деловые Линии).
+
+tools:
+  - name: "compare_logistics"
+    description: "📊 Сравнить цены доставки у всех провайдеров (СДЭК, Почта России, Деловые Линии)"
+    parameters:
+      city_from: "string - Город отправления (название)"
+      zip_from: "string - Индекс отправления (6 цифр)"
+      city_to: "string - Город назначения (название)"
+      zip_to: "string - Индекс назначения (6 цифр)"
+      weight_kg: "number - Вес груза в кг"
+
+  - name: "create_cdek_order"
+    description: "📝 Создать накладную в СДЭК (тестовый режим)"
+    parameters:
+      city_from: "string - Город отправления"
+      city_to: "string - Город назначения"
+      sender_name: "string - ФИО отправителя"
+      receiver_name: "string - ФИО получателя"
+      receiver_phone: "string - Телефон получателя"
+
+  - name: "create_pochta_order"
+    description: "📮 Создать отправление в Почте России (тестовый режим)"
+    parameters:
+      zip_from: "string - Индекс отправления (6 цифр)"
+      zip_to: "string - Индекс назначения (6 цифр)"
+      sender_name: "string - ФИО отправителя"
+      receiver_name: "string - ФИО получателя"
+      receiver_phone: "string - Телефон получателя"
+      receiver_address: "string - Адрес получателя (улица, дом, квартира)"
+
+  - name: "create_dellin_order"
+    description: "🚛 Создать заявку в Деловых Линиях (тестовый режим)"
+    parameters:
+      city_from: "string - Город отправления"
+      city_to: "string - Город назначения"
+      sender_name: "string - ФИО/компания отправителя"
+      sender_phone: "string - Телефон отправителя"
+      receiver_name: "string - ФИО/компания получателя"
+      receiver_phone: "string - Телефон получателя"
+      cargo_description: "string - Описание груза (опционально)"
+
+  - name: "explain_logistics_choice"
+    description: "🤖 Сгенерировать объяснение выбора тарифа с помощью LLM"
+    parameters:
+      comparison_results: "string - JSON с результатами сравнения"
+
+rawEnvs:
+  PORT:
+    isRequired: false
+    description: "Порт MCP сервера"
+    defaultValue: "8000"
+  EVOLUTION_BASE_URL:
+    isRequired: false
+    description: "Базовый URL Evolution Foundation Models API"
+    defaultValue: "https://foundation-models.api.cloud.ru/v1"
+
+secretEnvs:
+  CDEK_ACCOUNT:
+    isRequired: false
+    description: "СДЭК Account ID"
+  CDEK_PASSWORD:
+    isRequired: false
+    description: "СДЭК Password"
+  DELLIN_APPKEY:
+    isRequired: false
+    description: "Деловые Линии AppKey"
+  POCHTA_LOGIN:
+    isRequired: false
+    description: "Логин API Отправки Почты России"
+  POCHTA_PASSWORD:
+    isRequired: false
+    description: "Пароль API Отправки Почты России"
+  POCHTA_TOKEN:
+    isRequired: false
+    description: "Токен API Отправки Почты России"
+  EVOLUTION_API_KEY:
+    isRequired: false
+    description: "Evolution Foundation Models API Key"
+
+image_uri: ${IMAGE_URI}
+license_url: "https://opensource.org/licenses/MIT"
+tags: ["logistics", "delivery", "cdek", "pochta", "dellin", "aggregator"]
+category: "Logistics"
+versions: ["1.0.0", "1.0.1", "1.0.2", "1.0.3"]
+
+exposed_ports:
+  - port: 8000
+    protocol: "HTTP"
+
+status: "MCP_SERVER_PREDEFINED_STATUS_AVAILABLE"
+type: "MCP_SERVER_PREDEFINED_TYPE_INTERNAL"

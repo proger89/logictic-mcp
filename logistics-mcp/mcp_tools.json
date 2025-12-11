@@ -1,0 +1,76 @@
+[
+  {
+    "name": "compare_logistics",
+    "description": "📊 Сравнить цены доставки у всех провайдеров (СДЭК, Почта России, Деловые Линии). Параллельно опрашивает всех логистических провайдеров и выдает сводную таблицу с ценами, сроками и рекомендацией самого выгодного варианта.",
+    "args": [
+      {
+        "name": "city_from",
+        "type": "string",
+        "description": "Город отправления (название, например: Москва)"
+      },
+      {
+        "name": "zip_from",
+        "type": "string",
+        "description": "Индекс отправления (6 цифр, например: 101000)"
+      },
+      {
+        "name": "city_to",
+        "type": "string",
+        "description": "Город назначения (название, например: Казань)"
+      },
+      {
+        "name": "zip_to",
+        "type": "string",
+        "description": "Индекс назначения (6 цифр, например: 420000)"
+      },
+      {
+        "name": "weight_kg",
+        "type": "number",
+        "description": "Вес груза в килограммах (например: 2.5)"
+      }
+    ]
+  },
+  {
+    "name": "create_cdek_order",
+    "description": "📝 Создать накладную в СДЭК (Тестовый режим). Создает заказ на доставку через СДЭК. В тестовом режиме заказ не будет реально обработан, но вы получите демонстрационный номер накладной.",
+    "args": [
+      {
+        "name": "city_from",
+        "type": "string",
+        "description": "Город отправления"
+      },
+      {
+        "name": "city_to",
+        "type": "string",
+        "description": "Город назначения"
+      },
+      {
+        "name": "sender_name",
+        "type": "string",
+        "description": "ФИО отправителя"
+      },
+      {
+        "name": "receiver_name",
+        "type": "string",
+        "description": "ФИО получателя"
+      },
+      {
+        "name": "receiver_phone",
+        "type": "string",
+        "description": "Телефон получателя в формате +7XXXXXXXXXX"
+      }
+    ]
+  },
+  {
+    "name": "explain_logistics_choice",
+    "description": "🤖 Сгенерировать объяснение выбора тарифа с помощью LLM. Использует Evolution Foundation Models для генерации человекочитаемого объяснения результатов сравнения логистических тарифов.",
+    "args": [
+      {
+        "name": "comparison_results",
+        "type": "string",
+        "description": "JSON строка с результатами сравнения от compare_logistics"
+      }
+    ]
+  }
+]
+

@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  logistics-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Раскомментируйте и заполните при необходимости:
+      # - CDEK_ACCOUNT=your_cdek_account
+      # - CDEK_PASSWORD=your_cdek_password
+      # - DELLIN_APPKEY=your_dellin_appkey
+      # - EVOLUTION_API_KEY=your_evolution_api_key
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/mcp"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+

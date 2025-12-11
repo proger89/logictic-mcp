@@ -1,0 +1,44 @@
+{
+  "rawEnvs": {
+    "PORT": {
+      "isRequired": false,
+      "description": "Порт MCP сервера",
+      "defaultValue": "8000"
+    },
+    "EVOLUTION_BASE_URL": {
+      "isRequired": false,
+      "description": "Базовый URL Evolution Foundation Models API",
+      "defaultValue": "https://foundation-models.api.cloud.ru/v1"
+    }
+  },
+  "secretEnvs": {
+    "CDEK_ACCOUNT": {
+      "isRequired": false,
+      "description": "СДЭК Account ID (если свой, иначе используются тестовые)"
+    },
+    "CDEK_PASSWORD": {
+      "isRequired": false,
+      "description": "СДЭК Password (если свой, иначе используются тестовые)"
+    },
+    "DELLIN_APPKEY": {
+      "isRequired": false,
+      "description": "Деловые Линии AppKey (опционально, без него провайдер пропускается)"
+    },
+    "POCHTA_LOGIN": {
+      "isRequired": false,
+      "description": "Логин API Отправки Почты России"
+    },
+    "POCHTA_PASSWORD": {
+      "isRequired": false,
+      "description": "Пароль API Отправки Почты России"
+    },
+    "POCHTA_TOKEN": {
+      "isRequired": false,
+      "description": "Токен авторизации API Отправки Почты России"
+    },
+    "EVOLUTION_API_KEY": {
+      "isRequired": false,
+      "description": "API ключ Evolution Foundation Models для генерации объяснений"
+    }
+  }
+}
